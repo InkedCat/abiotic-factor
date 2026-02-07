@@ -1,0 +1,20 @@
+services:
+  abiotic_factor:
+    build: .
+    ports:
+      - "$IP:7777:7777/udp"
+      - "$IP:27015:27015/udp"
+    secrets:
+      - server_password
+    environment:
+      SERVER_NAME: "Poulice"
+      SERVER_PASSWORD_FILE: "/run/secrets/server_password"
+      ADMIN_PASSWORD_FILE: "/run/secrets/admin_password"
+    volumes:
+      - "./server:/opt/abiotic-server"
+
+secrets:
+  server_password:
+    environment: SERVER_PASSWORD
+  admin_password:
+    environment: ADMIN_PASSWORD
